@@ -3,13 +3,1139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karin Holmgren — Growth Marketing, Demand Gen & Marketing Operations Leader</title>
+  <title>Karin Holmgren — Growth Marketing, Demand Gen &amp; Marketing Operations Leader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style id="dynamic-theme-styles">
+    :root {
+      /* Resume Blue Palette */
+      --navy: #1B365D;
+      --navy-dark: #112440;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      /* Neutrals & Surfaces */
+      --bg: #FFFFFF;
+      --bg-alt: #F4F7FB;
+      --text: #1E293B;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --shadow: 0 10px 25px -5px rgba(27, 54, 93, 0.08);
+      --radius: 12px;
+    }
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-name, .metric-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Live Editor Floating Bar & Drawer */
+    .editor-fab {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 300;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 2px solid var(--blue);
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(17, 36, 64, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .editor-fab:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .editor-drawer {
+      position: fixed;
+      top: 0;
+      right: -430px;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: #FFFFFF;
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(17, 36, 64, 0.16);
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editor-drawer.open {
+      right: 0;
+    }
+
+    .editor-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .editor-header h2 {
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .editor-header p {
+      color: #DBEAFE;
+      font-size: 0.78rem;
+      margin-top: 0.15rem;
+    }
+
+    .editor-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .editor-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .editor-body {
+      padding: 1.35rem;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .editor-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .editor-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .editor-field input[type="text"],
+    .editor-field textarea {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #F8FAFC;
+    }
+
+    .editor-field input[type="text"]:focus,
+    .editor-field textarea:focus {
+      outline: 2px solid var(--blue);
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .color-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 0.4rem 0.55rem;
+      background: #F8FAFC;
+    }
+
+    .color-picker-box input[type="color"] {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .color-picker-box input[type="text"] {
+      border: none !important;
+      background: transparent !important;
+      padding: 0.2rem !important;
+      font-family: monospace;
+      font-size: 0.84rem !important;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-banner {
+      display: none;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 1rem;
+    }
+
+    .brand {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-loc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:not(.btn) {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--blue);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 1.2rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--blue-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--blue);
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .btn-ghost:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.25rem 0 4.75rem;
+      background: linear-gradient(180deg, var(--bg-alt) 0%, #FFFFFF 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.95rem;
+    }
+
+    .hero-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 1.65rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.45rem;
+    }
+
+    .contact-strip a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-strip a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .quick-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-jump a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--blue-soft);
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .quick-jump a:hover {
+      background: var(--blue-border);
+    }
+
+    /* Hero Metric Cards */
+    .hero-metrics {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .metric-card {
+      background: #FFFFFF;
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-label {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.75rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 740px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 2.7vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Two-Column Recent Impact */
+    .two-col-feature {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .impact-list {
+      list-style: none;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .impact-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: 0.96rem;
+    }
+
+    .impact-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .highlight-box {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 1.9rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .highlight-box .badge {
+      display: inline-block;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    .highlight-box h3 {
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight-box p {
+      color: #DBEAFE;
+      font-size: 0.93rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* Editorial Deck Visual Frames */
+    .deck-photo-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--blue-border);
+      background: #FFFFFF;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.35rem;
+    }
+
+    .deck-photo-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .deck-photo-caption {
+      padding: 0.65rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--blue-soft);
+      border-top: 1px solid var(--blue-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editorial-banner {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.25rem;
+    }
+
+    .editorial-banner-copy {
+      padding: 1.85rem;
+    }
+
+    .editorial-banner-copy h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .editorial-banner-copy p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .editorial-banner img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      max-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Dedicated Certifications Grid */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.45rem;
+    }
+
+    .cert-card {
+      background: #FFFFFF;
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 1.55rem;
+      box-shadow: 0 6px 18px rgba(27, 54, 93, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .cert-issuer {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+    }
+
+    .cert-card h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+
+    .cert-id {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--blue-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      margin-top: 0.25rem;
+    }
+
+    .cert-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .highlight-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 1.2rem;
+    }
+
+    .highlight-stats strong {
+      display: block;
+      font-size: 1.18rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #FFFFFF;
+    }
+
+    .highlight-stats span {
+      font-size: 0.75rem;
+      color: #BFDBFE;
+    }
+
+    .text-link {
+      color: #BFDBFE;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    /* Case Studies Grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.65rem;
+    }
+
+    .case-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    .case-card:hover {
+      border-top-color: var(--blue);
+    }
+
+    .case-category {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 0.45rem;
+    }
+
+    .case-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-metric {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+      background: var(--blue-soft);
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+
+    .case-summary {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .case-toggle {
+      align-self: flex-start;
+      background: none;
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .case-toggle:hover {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .case-details {
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.91rem;
+    }
+
+    .case-details h4 {
+      font-size: 0.94rem;
+      margin: 0.85rem 0 0.35rem;
+      color: var(--navy);
+    }
+
+    .case-details ul {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    /* Three Column Grid & Info Cards */
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.45rem;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.04);
+    }
+
+    .info-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .info-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.45rem;
+    }
+
+    .cap-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.55rem;
+    }
+
+    .cap-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag-cloud span {
+      background: #FFFFFF;
+      border: 1px solid var(--blue-border);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.72rem;
+      border-radius: 6px;
+    }
+
+    /* Testimonials */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.45rem;
+    }
+
+    .quote-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-quote {
+      grid-column: span 2;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .featured-quote p {
+      font-size: 1.4rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .featured-quote footer strong {
+      color: #BFDBFE;
+    }
+
+    .featured-quote footer span {
+      color: #DBEAFE;
+    }
+
+    .quote-card p {
+      font-size: 0.95rem;
+      font-style: italic;
+      margin-bottom: 1.15rem;
+    }
+
+    .quote-card footer strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.91rem;
+    }
+
+    .quote-card footer span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 1.85rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 1.85rem;
+      padding-bottom: 1.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-date {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--blue);
+    }
+
+    .timeline-company {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-content h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .timeline-content ul {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.93rem;
+    }
+
+    .edu-awards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.45rem;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.91rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-dark);
+      color: #CBD5E1;
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-inner strong {
+      color: #FFFFFF;
+      font-size: 1.08rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-inner p {
+      font-size: 0.87rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #BFDBFE;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col-feature,
+      .case-grid,
+      .three-col-grid,
+      .cap-grid,
+      .cert-grid,
+      .editorial-banner,
+      .edu-awards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Floating Live Editor Toggle -->
+  <button type="button" class="editor-fab" id="openEditorBtn" aria-expanded="false" aria-controls="liveEditorDrawer">
+    <span>✎ Live Editor</span>
+  </button>
+
+  <!-- Live Editor Drawer -->
+  <aside class="editor-drawer" id="liveEditorDrawer" aria-label="Portfolio Live Editor">
+    <div class="editor-header">
+      <div>
+        <h2>Live Portfolio Customizer</h2>
+        <p>Edit copy &amp; blue palette, then export standalone HTML</p>
+      </div>
+      <button type="button" class="editor-close" id="closeEditorBtn" aria-label="Close Live Editor">✕</button>
+    </div>
+
+    <div class="editor-body">
+      <div class="status-banner" id="editorStatus" role="status"></div>
+
+      <div class="editor-field">
+        <label for="editHeadline">Hero Headline</label>
+        <textarea id="editHeadline" rows="3">Marketing operations &amp; demand gen, end to end: strategy, systems, and measurable pipeline.</textarea>
+      </div>
+
+      <div class="editor-field">
+        <label for="editAccentWord">Highlighted Phrase (Italic Accent)</label>
+        <input type="text" id="editAccentWord" value="measurable pipeline." />
+      </div>
+
+      <div class="editor-field">
+        <label for="editLeadBio">Executive Lead Bio</label>
+        <textarea id="editLeadBio" rows="5">I’m a B2B SaaS Growth Marketing and Marketing Operations leader with 15+ years of experience scaling revenue and MarTech infrastructure across telecommunications, healthcare, finance, and enterprise tech. My magic is blending strategic vision with hands-on operational excellence—building the lead scoring models, AI workflows, and web journeys that turn marketing into a predictable revenue engine.</textarea>
+      </div>
+
+      <div class="color-row">
+        <div class="editor-field">
+          <label for="editNavyHex">Primary Navy</label>
+          <div class="color-picker-box">
+            <input type="color" id="editNavyPicker" value="#1B365D" aria-label="Pick Primary Navy Color" />
+            <input type="text" id="editNavyHex" value="#1B365D" maxlength="7" />
+          </div>
+        </div>
+
+        <div class="editor-field">
+          <label for="editBlueHex">Cobalt Accent</label>
+          <div class="color-picker-box">
+            <input type="color" id="editBluePicker" value="#2563EB" aria-label="Pick Cobalt Accent Color" />
+            <input type="text" id="editBlueHex" value="#2563EB" maxlength="7" />
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button type="button" class="btn btn-primary" id="applyChangesBtn">Apply Live Changes</button>
+        <button type="button" class="btn btn-outline" id="downloadHtmlBtn">Download Updated HTML File</button>
+        <button type="button" class="btn btn-ghost" id="resetDefaultsBtn">Reset to Default Resume Palette &amp; Copy</button>
+      </div>
+    </div>
+  </aside>
 
   <!-- Top Navigation -->
   <header class="site-header">
@@ -19,14 +1145,14 @@
         <span class="brand-loc">Stratford, CT • Remote / Tri-State</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#about">About</a>
-        <a href="#showcase">Showcase</a>
+        <a href="#recent-impact">Recent Impact</a>
+        <a href="#brag-book">Brag Book</a>
         <a href="#capabilities">Capabilities</a>
-        <a href="#recommendations">Recommendations</a>
-        <a href="#resume">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#education-honors">Education &amp; Honors</a>
         <a href="mailto:karinholmgren1@gmail.com" class="btn btn-primary btn-sm">Get in Touch</a>
       </nav>
-      <button class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -36,23 +1162,34 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow">Growth Marketing • Marketing &amp; Revenue Operations • AI &amp; AEO Architecture</p>
-          <h1>Marketing operations &amp; demand gen, end to end: strategy, systems, and <em>measurable pipeline.</em></h1>
-          <p class="hero-lead">
+          <h1 id="heroHeadlineDisplay">Marketing operations &amp; demand gen, end to end: strategy, systems, and <em>measurable pipeline.</em></h1>
+          <p class="hero-lead" id="heroLeadDisplay">
             I’m a B2B SaaS Growth Marketing and Marketing Operations leader with 15+ years of experience scaling revenue and MarTech infrastructure across telecommunications, healthcare, finance, and enterprise tech. My magic is blending strategic vision with hands-on operational excellence—building the lead scoring models, AI workflows, and web journeys that turn marketing into a predictable revenue engine.
           </p>
           <p class="hero-sub">
             Whether consolidating redundant platforms to save six figures, pioneering Answer Engine Optimization (AEO) for AI search discovery, or coaching cross-functional teams, I believe in explaining the "whys," keeping data clean, and never being afraid to click around and find out.
           </p>
-          <div class="hero-actions">
-            <a href="#showcase" class="btn btn-primary">Explore the Showcase →</a>
-            <a href="#resume" class="btn btn-outline">View Experience</a>
-            <a href="https://www.linkedin.com/in/karinholmgren/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn Profile ↗</a>
+
+          <div class="contact-strip">
+            <span>Stratford, CT</span>
+            <a href="tel:9176478491">917-647-8491</a>
+            <a href="mailto:karinholmgren1@gmail.com">karinholmgren1@gmail.com</a>
+            <a href="https://www.linkedin.com/in/karinholmgren/" target="_blank" rel="noopener">linkedin.com/in/karinholmgren ↗</a>
           </div>
+
+          <div class="hero-actions">
+            <a href="#brag-book" class="btn btn-primary">Explore the Brag Book →</a>
+            <a href="#certifications" class="btn btn-outline">Certifications &amp; Honors</a>
+            <button type="button" class="btn btn-ghost" id="heroEditTrigger">Customize Copy &amp; Blue Hex ✎</button>
+          </div>
+
           <div class="quick-jump">
             <a href="#recent-impact">Recent Impact</a>
-            <a href="#showcase">Case Studies</a>
-            <a href="#philosophy">How I Architect</a>
-            <a href="#recommendations">Endorsements</a>
+            <a href="#brag-book">Brag Book</a>
+            <a href="#philosophy">How I Work</a>
+            <a href="#capabilities">Core Capabilities</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#education-honors">Education &amp; Honors</a>
           </div>
         </div>
 
@@ -60,7 +1197,7 @@
         <aside class="hero-metrics" aria-label="Career Highlights">
           <div class="metric-card">
             <span class="metric-value">$5M → $17M</span>
-            <span class="metric-label">Marketing-sourced pipeline (+240%) in one year at IntelePeer, supporting 233% ARR growth</span>
+            <span class="metric-label">Marketing-sourced pipeline (+240%) in one year at IntelePeer, supporting 233% ARR growth ($30M → $100M)</span>
           </div>
           <div class="metric-card">
             <span class="metric-value">7% → 28%</span>
@@ -68,11 +1205,11 @@
           </div>
           <div class="metric-card">
             <span class="metric-value">65% → 95%</span>
-            <span class="metric-label">Website funnel contribution ($13M+ pipeline) &amp; $2M ChatGPT-attributed pipeline via AEO</span>
+            <span class="metric-label">Website funnel contribution ($13M+ pipeline) &amp; $2M ChatGPT-attributed pipeline via AEO at KORE</span>
           </div>
           <div class="metric-card">
             <span class="metric-value">$495K+ Saved</span>
-            <span class="metric-label">Eliminated redundant MarTech, Pardot/Outreach licenses, and database spend</span>
+            <span class="metric-label">Eliminated redundant MarTech ($95K/yr Pardot/Outreach consolidation) &amp; database/op-ex spend ($400K+)</span>
           </div>
         </aside>
       </div>
@@ -90,7 +1227,7 @@
         <div class="two-col-feature">
           <ul class="impact-list">
             <li>
-              <strong>Rebuilt Funnel &amp; Lead Governance:</strong> Architected lead scoring and MQL-to-SQL-to-Opportunity workflows across HubSpot and Salesforce, lifting MQL-to-opportunity conversion from <strong>7% to 28%</strong> and growing marketing-sourced opportunities by <strong>64%</strong>.
+              <strong>Rebuilt Funnel &amp; Lead Governance:</strong> Architected the lead scoring model and MQL-to-SQL-to-Opportunity lifecycle across HubSpot and Salesforce, lifting MQL-to-opportunity conversion from <strong>7% to 28%</strong> and growing marketing-sourced opportunities by <strong>64%</strong>.
             </li>
             <li>
               <strong>Pioneered Answer Engine Optimization (AEO):</strong> Tailored web architecture, schema markup, and structured content for ChatGPT, Perplexity, and Gemini—expanding first-page keywords to 125+ and generating <strong>$2M in ChatGPT-attributed pipeline</strong> within one month.
@@ -102,34 +1239,63 @@
               <strong>Consolidated GTM Stack &amp; Automated Sales Handoffs:</strong> Retired Pardot and Outreach to consolidate workflows into HubSpot (saving <strong>$95K annually</strong>) and built automated workflows using Claude to route e-commerce webstore orders directly to Sales.
             </li>
             <li>
-              <strong>Led &amp; Coached a 5-Person Cross-Functional Team:</strong> Managed specialists across Marketing Operations, automation, digital experience, SEO/social, and 2 SDRs, delivering 100% of campaigns on time and under budget.
+              <strong>Led &amp; Coached a 5-Person Cross-Functional Team:</strong> Recruited and led specialists across Marketing Operations, automation, digital experience, SEO/social, and 2 SDRs, delivering 100% of campaigns on time and under budget.
             </li>
           </ul>
 
-          <div class="highlight-box">
-            <span class="badge">Recent Spotlight</span>
-            <h3>Web Store Migration &amp; AI Search Engine</h3>
-            <p>
-              Directed full-funnel marketing operations for KORE's e-commerce web store platform migration while simultaneously capturing zero-click AI search demand. By pairing structured schema and buyer-intent UX with automated order-routing workflows built with Claude, marketing shifted from a support function to driving 24% of total pipeline dollars and 27% of qualified opportunities.
-            </p>
-            <div class="highlight-stats">
-              <div><strong>198K+</strong><span>Organic Sessions</span></div>
-              <div><strong>70%</strong><span>Engagement Rate</span></div>
-              <div><strong>256</strong><span>Qualified Opps YTD</span></div>
+          <div>
+            <figure class="deck-photo-card">
+              <img
+                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80"
+                alt="Strategic workspace flatlay with coffee cup, keyboard, compass, and notebook"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x440/EFF6FF/1B365D?text=Strategy+%26+Operational+Direction';"
+              />
+              <figcaption class="deck-photo-caption">
+                <span>2026 Brag Book • Strategic Direction</span>
+                <span>KORE Wireless</span>
+              </figcaption>
+            </figure>
+
+            <div class="highlight-box">
+              <span class="badge">Recent Spotlight</span>
+              <h3>Web Store Migration &amp; AI Search Engine</h3>
+              <p>
+                Directed marketing operations for KORE's full web store platform migration while pioneering AI-first search visibility. By pairing structured schema and intent-driven UX with automated order-routing workflows built with Claude, marketing expanded its contribution to 27% of total opportunities and 24% of pipeline dollars.
+              </p>
+              <div class="highlight-stats">
+                <div><strong>198K+</strong><span>Organic Sessions</span></div>
+                <div><strong>70%</strong><span>Engagement Rate</span></div>
+                <div><strong>256</strong><span>Qualified Opps YTD</span></div>
+              </div>
+              <a href="#brag-book" class="text-link">Read full Brag Book case studies below →</a>
             </div>
-            <a href="#showcase" class="text-link">Read full case studies below →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Showcase / Case Studies -->
-    <section id="showcase" class="section">
+    <!-- Brag Book Case Studies -->
+    <section id="brag-book" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Brag Book Showcase</span>
+          <span class="section-tag">2026 Brag Book</span>
           <h2>Problems solved through architecture, automation, and creative GTM.</h2>
-          <p class="section-subtitle">Click any case study below to inspect the business challenge, technical execution, and measurable outcomes.</p>
+          <p class="section-subtitle">Click any Brag Book case study below to inspect the business challenge, technical execution, and measurable outcomes.</p>
+        </div>
+
+        <div class="editorial-banner">
+          <div class="editorial-banner-copy">
+            <span class="section-tag">Digital Footprint &amp; Execution</span>
+            <h3>Turning Complex GTM Strategy into Repeatable Pipeline</h3>
+            <p>
+              From reengineering enterprise buyer journeys for AI search engines to revitalizing paid social and global lifecycle tracks, each initiative combines structured experimentation, sales alignment, and clean attribution.
+            </p>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80"
+            alt="Hands typing on a laptop next to a structured weekly campaign planner"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x440/EFF6FF/1B365D?text=Campaign+Planning+%26+Execution';"
+          />
         </div>
 
         <div class="case-grid">
@@ -143,19 +1309,19 @@
                 Transformed a slow, under-converting corporate website into a high-intent pipeline engine capturing both traditional organic search and generative AI discovery.
               </p>
             </div>
-            <button class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
+            <button type="button" class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
             <div class="case-details" hidden>
               <h4>The Business Problem</h4>
-              <p>Enterprise IoT buyers were increasingly researching solutions via AI engines like ChatGPT and Perplexity, while the legacy site suffered from slow load times (score: 40) and fragmented buyer journeys.</p>
+              <p>Enterprise IoT buyers were researching solutions via AI engines like ChatGPT and Perplexity, while the legacy site suffered from slow load times (speed score: 40) and fragmented buyer journeys.</p>
               <h4>What I Built &amp; Executed</h4>
               <ul>
-                <li><strong>Answer Engine Optimization (AEO):</strong> Structured technical content, FAQ architectures, and schema markups specifically designed for LLM retrieval and citation.</li>
-                <li><strong>Intent-Driven UX &amp; Speed:</strong> Reengineered site navigation and landing pages aligned to healthcare, logistics, and retail buyer journeys, raising technical site speed from 40 to 90.</li>
-                <li><strong>Closed-Loop Attribution:</strong> Tracked AI-assisted query traffic through HubSpot and Salesforce to prove closed-won attribution.</li>
+                <li><strong>Answer Engine Optimization (AEO):</strong> Structured technical content, schema markups, and generative search visibility across ChatGPT, Perplexity, and Gemini.</li>
+                <li><strong>Intent-Driven UX &amp; Speed:</strong> Reengineered site navigation and landing pages aligned to healthcare, logistics, and retail buyer journeys, raising site speed from 40 to 90.</li>
+                <li><strong>Lifecycle &amp; Attribution:</strong> Connected HubSpot and Salesforce lead scoring to track AI-assisted query traffic into closed-won pipeline.</li>
               </ul>
               <h4>Results</h4>
-              <ul class="results-list">
-                <li><strong>$2M</strong> in ChatGPT-attributed pipeline generated within 30 days</li>
+              <ul>
+                <li><strong>$2M</strong> in ChatGPT-attributed pipeline within one month</li>
                 <li><strong>$13M+</strong> website-sourced pipeline (40% growth), expanding funnel contribution from 65% to 95%</li>
                 <li><strong>125+</strong> first-page keywords and <strong>198K+</strong> organic sessions at a 70% engagement rate</li>
               </ul>
@@ -166,27 +1332,27 @@
           <article class="case-card">
             <div class="case-top">
               <span class="case-category">Full-Funnel Scaling &amp; ABM • IntelePeer.ai</span>
-              <h3>Scaling Enterprise Pipeline 240% &amp; LinkedIn Ads Revitalization</h3>
+              <h3>240% Pipeline Growth &amp; $4.4M LinkedIn Ads Revitalization</h3>
               <p class="case-metric">$5M → $17M Pipeline • $4.4M LinkedIn Ads Pipeline</p>
               <p class="case-summary">
                 Architected an integrated ABM, paid social, and real-time lead routing infrastructure that supported a 233% surge in company ARR ($30M to $100M).
               </p>
             </div>
-            <button class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
+            <button type="button" class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
             <div class="case-details" hidden>
               <h4>The Business Problem</h4>
-              <p>IntelePeer needed to move upmarket—increasing average order size from $30K to $400K—while overcoming stagnant paid social returns and manual lead handoffs.</p>
+              <p>IntelePeer needed to scale enterprise deal sizes (from $30K to $400K) while overcoming stagnant paid social returns and manual routing delays.</p>
               <h4>What I Built &amp; Executed</h4>
               <ul>
-                <li><strong>Real-Time Routing Stack:</strong> Integrated Demandbase, Drift, and LeanData with Salesforce to automate account identification, conversational routing, and SLA enforcement.</li>
-                <li><strong>Tiered ABM &amp; Paid Social:</strong> Rebuilt LinkedIn Ads from scratch with rigorous A/B testing and verticalized messaging for healthcare and financial services.</li>
-                <li><strong>Closed-Lost Nurture Engine:</strong> Designed creative re-engagement journeys for closed-lost deals, reviving $10M in pipeline within 6 months.</li>
+                <li><strong>Real-Time Routing Stack:</strong> Integrated Demandbase, Drift, and LeanData with Salesforce to automate account-based workflows, conversational marketing, and SLA tracking.</li>
+                <li><strong>LinkedIn Ads &amp; Tiered ABM:</strong> Rebuilt LinkedIn Ads with A/B testing and personalized messaging, alongside verticalized ABX/ABM programs for healthcare and finance.</li>
+                <li><strong>Closed-Lost Strategy:</strong> Built creative nurture journeys for closed-lost leads and deals.</li>
               </ul>
               <h4>Results</h4>
-              <ul class="results-list">
-                <li>Scaled marketing-sourced pipeline <strong>240% ($5M to $17M)</strong> in one year</li>
-                <li>Generated <strong>$4.4M</strong> in pipeline from revitalized LinkedIn Ads and <strong>$5M+</strong> from tiered ABX programs</li>
-                <li>Earned a <strong>50% marketing budget increase</strong> via transparent waterfall ROI reporting</li>
+              <ul>
+                <li>Scaled marketing-sourced pipeline <strong>240% ($5M to $17M)</strong> in one year; boosted MQLs to 1,800/yr</li>
+                <li>Generated <strong>$4.4M</strong> from LinkedIn Ads, <strong>$5M+</strong> from tiered ABM, and <strong>$10M</strong> in 6 months via closed-lost journeys</li>
+                <li>Secured a <strong>50% marketing budget increase</strong> via waterfall ROI reporting</li>
               </ul>
             </div>
           </article>
@@ -194,28 +1360,28 @@
           <!-- Case Study 3 -->
           <article class="case-card">
             <div class="case-top">
-              <span class="case-category">MarTech Consolidation &amp; AI Automation • KORE Wireless</span>
-              <h3>Stack Rationalization &amp; Claude-Powered Order Routing</h3>
-              <p class="case-metric">$95K Annual Savings • Automated Webstore-to-Sales Sync</p>
+              <span class="case-category">Stack Consolidation &amp; AI Automation • KORE Wireless</span>
+              <h3>$95K Stack Consolidation &amp; Claude Order Routing</h3>
+              <p class="case-metric">$95K Annual Savings • Automated Webstore Routing</p>
               <p class="case-summary">
-                Eliminated overlapping sales and marketing tools while building AI-assisted operational workflows to support a full e-commerce webstore migration.
+                Eliminated overlapping sales and marketing tools while building AI-automated order workflows for a full e-commerce webstore migration.
               </p>
             </div>
-            <button class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
+            <button type="button" class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
             <div class="case-details" hidden>
               <h4>The Business Problem</h4>
-              <p>Disparate licenses across Pardot, Outreach, and HubSpot created data silos, redundant spend, and manual order-processing bottlenecks during a major webstore platform migration.</p>
+              <p>Redundant licenses across Pardot, Outreach, and HubSpot increased overhead, while a webstore platform migration required fast order handoffs to Sales and real-time reporting.</p>
               <h4>What I Built &amp; Executed</h4>
               <ul>
-                <li><strong>Platform Consolidation:</strong> Audited the GTM tech stack, decommissioned Pardot and Outreach, and unified marketing automation and SDR sequences inside HubSpot.</li>
-                <li><strong>AI Order Routing Workflow:</strong> Built automated workflows utilizing Claude to parse and route incoming webstore order data directly to Sales with real-time dashboards.</li>
-                <li><strong>Lifecycle Governance:</strong> Standardized MQL/SQL definitions and SLA handoffs with RevOps.</li>
+                <li><strong>GTM Stack Rationalization:</strong> Audited platforms, retired Pardot and Outreach, and consolidated automation and SDR workflows into HubSpot.</li>
+                <li><strong>Claude Order Routing:</strong> Built automated workflows using Claude to route webstore order information to Sales alongside customer migration tracks and dashboards.</li>
+                <li><strong>RevOps Governance:</strong> Standardized lifecycle stages, lead scoring, and Sales SLA frameworks.</li>
               </ul>
               <h4>Results</h4>
-              <ul class="results-list">
-                <li>Captured <strong>$95,000</strong> in recurring annual software savings</li>
-                <li>Lifted MQL-to-Opportunity conversion rates <strong>3.5x (7% to 28%)</strong></li>
-                <li>Eliminated manual order data entry between e-commerce and CRM teams</li>
+              <ul>
+                <li>Captured <strong>$95,000</strong> in annual cost savings</li>
+                <li>Lifted MQL-to-opportunity conversion from <strong>7% to 28%</strong> (3.5x improvement)</li>
+                <li>Built greenfield performance dashboards and automated Sales order handoffs</li>
               </ul>
             </div>
           </article>
@@ -223,28 +1389,28 @@
           <!-- Case Study 4 -->
           <article class="case-card">
             <div class="case-top">
-              <span class="case-category">Global Operations &amp; Revenue Pricing • Pitney Bowes</span>
+              <span class="case-category">Global Operations &amp; Pricing Model • Pitney Bowes</span>
               <h3>Global SFMC Scale &amp; $1M+ E-Commerce Pricing Model</h3>
               <p class="case-metric">$400K OpEx Saved • $1M+ Net-New Revenue in 30 Days</p>
               <p class="case-summary">
-                Directed global marketing automation across 8 countries and engineered a data-driven e-commerce package fee model that delivered immediate top-line revenue.
+                Directed global marketing operations across 8 countries and engineered a data-driven e-commerce shipping fee model that generated $1M+ in its first month.
               </p>
             </div>
-            <button class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
+            <button type="button" class="case-toggle" aria-expanded="false">View Architecture &amp; Breakdown +</button>
             <div class="case-details" hidden>
               <h4>The Business Problem</h4>
-              <p>Bloated global contact databases inflated licensing costs, 63-email trial journeys slowed production, and non-standard e-commerce shipping packages were eroding commercial margins.</p>
+              <p>Oversized contact databases raised costs, 63-email multi-language trial flows slowed execution, and non-standard e-commerce packages lacked a profitable fee structure.</p>
               <h4>What I Built &amp; Executed</h4>
               <ul>
-                <li><strong>Global Hygiene &amp; Journey Streamlining:</strong> Led a 15-developer Salesforce Marketing Cloud team (plus offshore pods in Costa Rica and India) to cut inactive database contacts by 40%, reduce web forms by 65%, and streamline a 63-email multi-language trial down to 27 high-converting emails.</li>
-                <li><strong>Creative C-Suite ABM:</strong> Launched a custom yo-yo executive mailer demonstrating Pitney Bowes' returns simplicity, achieving a 75% response rate.</li>
-                <li><strong>E-Commerce Fee Architecture:</strong> Built an account segmentation and pricing fee model for non-standard package dimensions.</li>
+                <li><strong>Global SFMC &amp; Hygiene:</strong> Led a 15-developer Salesforce Marketing Cloud team across 8 countries and pods in Costa Rica and India; cut database contacts 40%, reduced web forms 65%, and streamlined a 63-email trial to 27 emails.</li>
+                <li><strong>Creative C-Suite ABM:</strong> Launched a yo-yo themed campaign demonstrating returns ease, achieving a 75% response rate.</li>
+                <li><strong>E-Commerce Fee Model:</strong> Created a data-driven fee structure for non-standard size packages and account segmentation models.</li>
               </ul>
               <h4>Results</h4>
-              <ul class="results-list">
-                <li>Generated <strong>$1M+ in net-new revenue</strong> within 30 days of fee model launch</li>
-                <li>Saved <strong>$400K</strong> in operating expenses via 40% database reduction</li>
-                <li>Supported <strong>$5M–$30M</strong> in annual influenced revenue across 8 countries</li>
+              <ul>
+                <li>Generated <strong>$1M+ in net-new revenue</strong> within 30 days of launch</li>
+                <li>Cut marketing operating expenses by <strong>$400K</strong> and supported <strong>$5M–$30M</strong> in annual influenced revenue</li>
+                <li>Trained <strong>300+</strong> internal users and earned 4x CMO Marketing &amp; Communications Awards</li>
               </ul>
             </div>
           </article>
@@ -260,23 +1426,38 @@
           <h2>Curious by nature, systematic by design.</h2>
         </div>
 
+        <div class="editorial-banner">
+          <div class="editorial-banner-copy">
+            <span class="section-tag">Cross-Functional Collaboration</span>
+            <h3>Partnering Across Sales, RevOps, Product &amp; IT</h3>
+            <p>
+              Great marketing operations thrives on human alignment. By establishing shared SLAs with Sales, partnering with IT on clean data integrations, and coaching global teams across time zones, complex multi-channel launches run smoothly and consistently deliver 98% internal stakeholder approval.
+            </p>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+            alt="Cross-functional team collaborating with hands joined together in alignment"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x440/EFF6FF/1B365D?text=Cross-Functional+Collaboration';"
+          />
+        </div>
+
         <div class="three-col-grid">
           <div class="info-card">
             <h3>1. Strategic Vision + Hands-On Execution</h3>
             <p>
-              I don't just draw funnel diagrams from an ivory tower—I build the scoring rules, test the webhooks, and audit the UTM parameters myself. My "click around and find out" mindset means I adopt emerging AI tools (Claude, ChatGPT, AEO frameworks) early and turn them into repeatable team playbooks.
+              I bridge high-level GTM strategy with hands-on technical execution. My "click around and find out" approach helps me adopt AI tools (Claude, ChatGPT, AEO frameworks) and automation platforms quickly to keep the campaign train on the tracks.
             </p>
           </div>
           <div class="info-card">
-            <h3>2. Analytics as Executive Storytelling</h3>
+            <h3>2. Analytics &amp; ROI That Win Budget</h3>
             <p>
-              I'm not afraid of any KPI. By connecting CAC, conversion velocity, and multi-touch attribution directly to pipeline dollars, I act as a trusted advisor to Sales, Finance, and Product—securing multi-million-dollar budget expansions through transparent ROI math.
+              I'm not afraid of any KPI. By connecting conversion rates, cost-per-lead, CAC, and multi-touch attribution to pipeline dollars, I help leadership forecast growth—securing multi-million-dollar budget increases and cutting contract spend by 30%–40%.
             </p>
           </div>
           <div class="info-card">
-            <h3>3. Empathy, Enablement &amp; Rigorous QA</h3>
+            <h3>3. Cross-Functional Alignment &amp; Coaching</h3>
             <p>
-              Technology only works when people adopt it. Whether training 300+ enterprise Salesforce users or coaching SDRs, I explain the underlying "whys" of every workflow and enforce 7-step pre-launch QA gates so every campaign ships clean, compliant, and on budget.
+              I partner closely with Sales, RevOps, Product, IT, and BI across global time zones, explaining complex workflows clearly and enforcing thorough pre-launch QA so campaigns ship on time, on budget, and compliant.
             </p>
           </div>
         </div>
@@ -287,35 +1468,33 @@
     <section id="capabilities" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Technical &amp; Strategic Stack</span>
-          <h2>Core Capabilities &amp; Certifications</h2>
+          <span class="section-tag">Core Capabilities</span>
+          <h2>Technical &amp; Strategic Stack</h2>
+          <p class="section-subtitle">Full-funnel marketing operations, CRM/MAP architecture, AI search strategy, and cross-functional leadership.</p>
         </div>
 
         <div class="cap-grid">
           <div class="cap-card">
             <h3>Marketing &amp; Revenue Operations</h3>
             <div class="tag-cloud">
-              <span>Lead Scoring &amp; Routing</span>
-              <span>MQL → SQL → Opp Governance</span>
+              <span>Lead Scoring &amp; Lifecycle Governance</span>
+              <span>Real-Time Lead Routing</span>
               <span>Multi-Touch Attribution</span>
               <span>ROI Waterfall Modeling</span>
-              <span>Database Hygiene</span>
-              <span>Sales SLA Alignment</span>
-              <span>GDPR / CAN-SPAM / CCPA</span>
+              <span>CRM Data Hygiene</span>
+              <span>GDPR / CAN-SPAM / CCPA / WCAG</span>
             </div>
           </div>
 
           <div class="cap-card">
-            <h3>CRM, MAP &amp; ABM Platforms</h3>
+            <h3>CRM, MAP, ABM &amp; Analytics</h3>
             <div class="tag-cloud">
-              <span>Salesforce (SFDC)</span>
-              <span>HubSpot (Marketing &amp; Sales Hub)</span>
-              <span>Marketo Engage</span>
-              <span>Salesforce Marketing Cloud</span>
-              <span>Demandbase (ABM/ABX)</span>
-              <span>LeanData</span>
-              <span>Drift &amp; Gong</span>
-              <span>Outreach &amp; SalesLoft</span>
+              <span>Salesforce &amp; SF Marketing Cloud</span>
+              <span>HubSpot &amp; Marketo Engage</span>
+              <span>Pardot, Demandbase &amp; LeanData</span>
+              <span>Drift, Outreach, SalesLoft &amp; Gong</span>
+              <span>Marketing Cloud Intelligence &amp; Tableau</span>
+              <span>GA4, Semrush, WordPress &amp; Unbounce</span>
             </div>
           </div>
 
@@ -323,171 +1502,114 @@
             <h3>AI Search, Web &amp; Automation</h3>
             <div class="tag-cloud">
               <span>Answer Engine Optimization (AEO)</span>
-              <span>Generative Engine Optimization (GEO)</span>
+              <span>Generative Search (ChatGPT / Perplexity / Gemini)</span>
               <span>Claude &amp; ChatGPT Workflows</span>
               <span>Conversion Rate Optimization (CRO)</span>
-              <span>Technical SEO &amp; Schema</span>
-              <span>WordPress &amp; Unbounce</span>
-              <span>Semrush &amp; GA4</span>
+              <span>Asana, Smartsheet, Airtable, Jira &amp; ClickUp</span>
             </div>
           </div>
 
           <div class="cap-card">
-            <h3>Leadership &amp; Certifications</h3>
+            <h3>Leadership &amp; Global Enablement</h3>
             <div class="tag-cloud">
-              <span>Global &amp; Offshore Team Leadership</span>
-              <span>SDR &amp; MOPs Coaching</span>
-              <span>Vendor &amp; Budget Management</span>
-              <span>Salesforce Certified Email Specialist</span>
-              <span>Demandbase ABM &amp; ABX Certified</span>
-              <span>HubSpot Revenue Ops Certified</span>
+              <span>Global &amp; Offshore Pods (US, Costa Rica, India, EU, AU)</span>
+              <span>SDR &amp; MOPs Hiring &amp; Coaching</span>
+              <span>Sales SLA &amp; RevOps Cadence</span>
+              <span>Vendor &amp; Budget Optimization</span>
+              <span>Enterprise CRM Training (300+ Users)</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Recommendations -->
-    <section id="recommendations" class="section section-alt">
+    <!-- Standalone Certifications Section -->
+    <section id="certifications" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">What People Are Saying</span>
-          <h2>Endorsements from Executives &amp; Partners</h2>
+          <span class="section-tag">Verified Credentials</span>
+          <h2>Certifications</h2>
+          <p class="section-subtitle">Platform specializations across enterprise marketing automation, account-based experience, and revenue operations.</p>
         </div>
 
-        <div class="quotes-grid">
-          <blockquote class="quote-card featured-quote">
-            <p>“Karin is the adult in the room.”</p>
-            <footer>
-              <strong>Ryan Yahrmatter</strong>
-              <span>SVP Sales, KORE Wireless</span>
-            </footer>
-          </blockquote>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <span class="cert-issuer">Salesforce</span>
+            <h3>Salesforce Certified Marketing Cloud Email Specialist</h3>
+            <span class="cert-id">Credential ID #17651079</span>
+            <p>Verified expertise in enterprise email architecture, automated customer journeys, subscriber data management, and deliverability optimization.</p>
+          </div>
 
-          <blockquote class="quote-card">
-            <p>“Karin consistently delivered exceptional results as our Marketing Director, consistently exceeding pipeline and revenue goals. Her strategic thinking and creative solutions were invaluable, providing us with fresh ideas and effective strategies to tackle any challenge.”</p>
-            <footer>
-              <strong>Michael Rapp</strong>
-              <span>Chief Revenue Officer, IntelePeer</span>
-            </footer>
-          </blockquote>
+          <div class="cert-card">
+            <span class="cert-issuer">Demandbase • 3 Certifications</span>
+            <h3>Account-Based GTM &amp; Account-Based Experience (ABX)</h3>
+            <span class="cert-id">Credential ID #r55yvs2cfobq</span>
+            <p>Certified across Account-Based Marketing (ABM) and Account-Based Experience (ABX) strategy, target account orchestration, and intent-driven sales alignment.</p>
+          </div>
 
-          <blockquote class="quote-card">
-            <p>“Karin has a strong understanding of technology, process, and business—a rare combination. She has the gift of explaining complex processes and analyses in language that all can understand, empowering teams to grow.”</p>
-            <footer>
-              <strong>Allison Smith Terrey</strong>
-              <span>Vice President, Pitney Bowes</span>
-            </footer>
-          </blockquote>
+          <div class="cert-card">
+            <span class="cert-issuer">HubSpot Academy</span>
+            <h3>Marketing &amp; Revenue Operations Certified</h3>
+            <span class="cert-id">HubSpot Academy Credential</span>
+            <p>Validated proficiency in RevOps lifecycle governance, lead scoring and routing automation, CRM data hygiene, and full-funnel attribution reporting.</p>
+          </div>
 
-          <blockquote class="quote-card">
-            <p>“Karin was a lifesaver when she redesigned our email processes and workflows. She not only saved us countless hours with her efficient approach and automations, but our fundraising dollars increased by an incredible 40% in just one campaign.”</p>
-            <footer>
-              <strong>Megan Sharer</strong>
-              <span>VP Operations, VOW for Girls</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="quote-card">
-            <p>“She is highly responsive, always willing to do whatever it takes to get the job done and, most importantly, do it well. She is extremely analytical and organized in her approach, analysis, and presentation.”</p>
-            <footer>
-              <strong>Philip Landler</strong>
-              <span>VP Strategy, Pitney Bowes</span>
-            </footer>
-          </blockquote>
+          <div class="cert-card">
+            <span class="cert-issuer">Movement &amp; Mindful Leadership</span>
+            <h3>Certified Yoga &amp; Balanced Body Mat Pilates Instructor</h3>
+            <span class="cert-id">Certified Instructor</span>
+            <p>Bringing focus, calm under pressure, and structured coaching discipline from movement instruction into executive team leadership.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience & Awards Timeline -->
-    <section id="resume" class="section">
+    <!-- Education & Honors Section (Only Education & Honors) -->
+    <section id="education-honors" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Career Trajectory</span>
-          <h2>Experience, Education &amp; Honors</h2>
+          <span class="section-tag">Academic Background &amp; Recognition</span>
+          <h2>Education &amp; Honors</h2>
         </div>
 
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-date">Jul 2025 – Oct 2026</span>
-              <span class="timeline-company">KORE Wireless • Remote</span>
-            </div>
-            <div class="timeline-content">
-              <h3>Director, Growth Marketing &amp; Marketing Operations</h3>
-              <ul>
-                <li>Lifted MQL-to-opportunity conversion from 7% to 28% via HubSpot/Salesforce lead scoring and lifecycle governance.</li>
-                <li>Expanded website funnel contribution from 65% to 95% ($13M+ pipeline) and raised site speed from 40 to 90.</li>
-                <li>Pioneered AEO strategy generating $2M in ChatGPT-attributed pipeline within one month; grew marketing-sourced opportunities 64%.</li>
-                <li>Retired Pardot and Outreach into HubSpot for $95K annual savings and built Claude-automated order routing for webstore migration.</li>
-              </ul>
-            </div>
+        <div class="editorial-banner">
+          <div class="editorial-banner-copy">
+            <span class="section-tag">Recognition for Measurable Impact</span>
+            <h3>Award-Winning B2B Marketing &amp; Operations Leadership</h3>
+            <p>
+              Recognized by CEOs, CMOs, and industry committees for pioneering account-based programs, data-driven personalization, and cross-functional marketing execution.
+            </p>
           </div>
-
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-date">Nov 2021 – Jan 2025</span>
-              <span class="timeline-company">IntelePeer.ai • Remote</span>
-            </div>
-            <div class="timeline-content">
-              <h3>Director of Marketing</h3>
-              <ul>
-                <li>Scaled marketing-sourced pipeline 240% ($5M to $17M) in one year, supporting 233% ARR growth ($30M to $100M).</li>
-                <li>Integrated Demandbase, Drift, and LeanData with Salesforce; rebuilt LinkedIn Ads ($4.4M pipeline) and tiered ABM ($5M+ pipeline).</li>
-                <li>Optimized Marketo workflows (99% deliverability) for a 30% conversion lift and secured a 50% budget increase via waterfall ROI reporting.</li>
-                <li>Led a team of 5 SDRs and 3 marketing staff; two-time recipient of the CEO's Above &amp; Beyond Award.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-date">Jan 2021 – Nov 2021</span>
-              <span class="timeline-company">Pitney Bowes • Stamford, CT</span>
-            </div>
-            <div class="timeline-content">
-              <h3>Sales Operations Analyst, E-Commerce</h3>
-              <ul>
-                <li>Created a data-driven fee model for non-standard e-commerce packages that generated $1M+ in net-new revenue within 30 days.</li>
-                <li>Developed account scoring and segmentation models to improve commercial profitability and sales targeting.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-meta">
-              <span class="timeline-date">Apr 2014 – Jan 2021</span>
-              <span class="timeline-company">Pitney Bowes • Stamford, CT</span>
-            </div>
-            <div class="timeline-content">
-              <h3>Senior Marketing Manager, Global Marketing Operations</h3>
-              <ul>
-                <li>Directed a 15-developer Salesforce Marketing Cloud team across 8 countries and offshore pods (Costa Rica, India), supporting $5M–$30M in annual influenced revenue.</li>
-                <li>Cut active database contacts 40% and operating costs $400K; authored CRM training for 300+ internal users.</li>
-              </ul>
-            </div>
-          </div>
+          <img
+            src="https://images.unsplash.com/photo-1578269174936-2709b6aeb913?auto=format&fit=crop&w=900&q=80"
+            alt="Golden star awards and trophies representing marketing excellence"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x440/EFF6FF/1B365D?text=Awards+%26+Honors';"
+          />
         </div>
 
-        <!-- Education & Awards Grid -->
         <div class="edu-awards-grid">
           <div class="info-card">
-            <h3>Education &amp; Credentials</h3>
+            <h3>Education</h3>
             <ul class="clean-list">
-              <li><strong>M.A. in Education</strong> — Fairfield University (Fairfield, CT)</li>
-              <li><strong>B.A. in Literature &amp; History</strong> — New York University (New York, NY)</li>
-              <li><strong>Certifications:</strong> Salesforce Certified Marketing Cloud Email Specialist (#17651079) • Demandbase ABM &amp; ABX Certified • HubSpot Marketing &amp; Revenue Operations Certified</li>
-              <li><strong>Movement &amp; Wellness:</strong> Certified Yoga &amp; Balanced Body Mat Pilates Instructor</li>
+              <li>
+                <strong>Master of Arts in Education</strong><br />
+                Fairfield University — Fairfield, CT
+              </li>
+              <li>
+                <strong>Bachelor of Arts in Literature &amp; History</strong><br />
+                New York University — New York, NY
+              </li>
             </ul>
           </div>
 
           <div class="info-card">
-            <h3>Awards &amp; Industry Recognition</h3>
+            <h3>Honors &amp; Awards</h3>
             <ul class="clean-list">
-              <li><strong>Above &amp; Beyond Award (2x Winner)</strong> — IntelePeer (First Marketing winner &amp; only two-time recipient)</li>
-              <li><strong>Marketing &amp; Communications Award (4x Winner)</strong> — Pitney Bowes CMO Award</li>
-              <li><strong>Salesforce Marketing Champion</strong> — Selected by committee for enterprise MarTech leadership</li>
-              <li><strong>Best ABM Program</strong> — OpsStars Award &amp; AMCP Platinum Award for Data Personalization</li>
+              <li><strong>Above &amp; Beyond Award (2x Winner)</strong> — IntelePeer (Company-wide award granted by the CEO; first winner in company history from Marketing and only person to win twice)</li>
+              <li><strong>Marketing &amp; Communications Award (4x Winner)</strong> — Pitney Bowes (Department-wide quarterly award granted by the CMO for campaign successes)</li>
+              <li><strong>Salesforce Marketing Champion</strong> — Selected by committee to recognize customer achievements and public MarTech leadership</li>
+              <li><strong>Platinum Award</strong> — Association of Marketing and Communication Professionals (Best use of personalization with data)</li>
+              <li><strong>Award for Best Account-Based Marketing (ABM) Program</strong> — OpsStars (Selected by committee for most innovative campaign)</li>
             </ul>
           </div>
         </div>
@@ -510,6 +1632,229 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    (function () {
+      const DEFAULTS = {
+        headline: 'Marketing operations & demand gen, end to end: strategy, systems, and',
+        accent: 'measurable pipeline.',
+        leadBio:
+          'I’m a B2B SaaS Growth Marketing and Marketing Operations leader with 15+ years of experience scaling revenue and MarTech infrastructure across telecommunications, healthcare, finance, and enterprise tech. My magic is blending strategic vision with hands-on operational excellence—building the lead scoring models, AI workflows, and web journeys that turn marketing into a predictable revenue engine.',
+        navy: '#1B365D',
+        blue: '#2563EB'
+      };
+
+      // Expandable Case Study Accordions
+      document.querySelectorAll('.case-toggle').forEach((button) => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.case-card');
+          const details = card.querySelector('.case-details');
+          const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+          button.setAttribute('aria-expanded', String(!isExpanded));
+          details.hidden = isExpanded;
+          button.textContent = isExpanded
+            ? 'View Architecture & Breakdown +'
+            : 'Hide Architecture & Breakdown −';
+        });
+      });
+
+      // Mobile Navigation Toggle
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Live Editor Drawer Controls
+      const drawer = document.getElementById('liveEditorDrawer');
+      const openBtn = document.getElementById('openEditorBtn');
+      const closeBtn = document.getElementById('closeEditorBtn');
+      const heroEditTrigger = document.getElementById('heroEditTrigger');
+      const applyBtn = document.getElementById('applyChangesBtn');
+      const downloadBtn = document.getElementById('downloadHtmlBtn');
+      const resetBtn = document.getElementById('resetDefaultsBtn');
+      const statusBanner = document.getElementById('editorStatus');
+
+      const headlineInput = document.getElementById('editHeadline');
+      const accentInput = document.getElementById('editAccentWord');
+      const leadBioInput = document.getElementById('editLeadBio');
+      const navyHexInput = document.getElementById('editNavyHex');
+      const navyPicker = document.getElementById('editNavyPicker');
+      const blueHexInput = document.getElementById('editBlueHex');
+      const bluePicker = document.getElementById('editBluePicker');
+
+      const headlineDisplay = document.getElementById('heroHeadlineDisplay');
+      const leadBioDisplay = document.getElementById('heroLeadDisplay');
+
+      function showStatus(msg) {
+        statusBanner.textContent = msg;
+        statusBanner.classList.add('visible');
+      }
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      openBtn.addEventListener('click', () => {
+        if (drawer.classList.contains('open')) {
+          closeDrawer();
+        } else {
+          openDrawer();
+        }
+      });
+
+      closeBtn.addEventListener('click', closeDrawer);
+      heroEditTrigger.addEventListener('click', openDrawer);
+
+      function isValidHex(hex) {
+        return /^#[0-9A-Fa-f]{6}$/.test(hex.trim());
+      }
+
+      function darkenHex(hex, factor = 0.72) {
+        const clean = hex.replace('#', '');
+        const r = Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor));
+        const g = Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor));
+        const b = Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor));
+        return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+      }
+
+      function tintHex(hex, ratio = 0.9) {
+        const clean = hex.replace('#', '');
+        const r = Math.min(255, Math.round(parseInt(clean.slice(0, 2), 16) + (255 - parseInt(clean.slice(0, 2), 16)) * ratio));
+        const g = Math.min(255, Math.round(parseInt(clean.slice(2, 4), 16) + (255 - parseInt(clean.slice(2, 4), 16)) * ratio));
+        const b = Math.min(255, Math.round(parseInt(clean.slice(4, 6), 16) + (255 - parseInt(clean.slice(4, 6), 16)) * ratio));
+        return '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+      }
+
+      // Sync color pickers and hex inputs
+      navyPicker.addEventListener('input', () => {
+        navyHexInput.value = navyPicker.value.toUpperCase();
+      });
+      navyHexInput.addEventListener('input', () => {
+        if (isValidHex(navyHexInput.value)) {
+          navyPicker.value = navyHexInput.value;
+        }
+      });
+
+      bluePicker.addEventListener('input', () => {
+        blueHexInput.value = bluePicker.value.toUpperCase();
+      });
+      blueHexInput.addEventListener('input', () => {
+        if (isValidHex(blueHexInput.value)) {
+          bluePicker.value = blueHexInput.value;
+        }
+      });
+
+      function applyChanges() {
+        const navyVal = isValidHex(navyHexInput.value) ? navyHexInput.value.toUpperCase() : DEFAULTS.navy;
+        const blueVal = isValidHex(blueHexInput.value) ? blueHexInput.value.toUpperCase() : DEFAULTS.blue;
+        const navyDarkVal = darkenHex(navyVal, 0.72);
+        const blueHoverVal = darkenHex(blueVal, 0.84);
+        const blueSoftVal = tintHex(blueVal, 0.92);
+        const blueBorderVal = tintHex(blueVal, 0.72);
+
+        const themeStyleEl = document.getElementById('dynamic-theme-styles');
+        themeStyleEl.textContent = `
+    :root {
+      /* Resume Blue Palette */
+      --navy: ${navyVal};
+      --navy-dark: ${navyDarkVal};
+      --blue: ${blueVal};
+      --blue-hover: ${blueHoverVal};
+      --blue-soft: ${blueSoftVal};
+      --blue-border: ${blueBorderVal};
+
+      /* Neutrals & Surfaces */
+      --bg: #FFFFFF;
+      --bg-alt: #F4F7FB;
+      --text: #1E293B;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --shadow: 0 10px 25px -5px rgba(27, 54, 93, 0.08);
+      --radius: 12px;
+    }`;
+
+        // Update headline and optional italic phrase
+        let rawHeadline = headlineInput.value.trim();
+        const accentPhrase = accentInput.value.trim();
+
+        headlineDisplay.textContent = '';
+        if (accentPhrase && rawHeadline.toLowerCase().endsWith(accentPhrase.toLowerCase())) {
+          const basePart = rawHeadline.slice(0, rawHeadline.length - accentPhrase.length);
+          headlineDisplay.appendChild(document.createTextNode(basePart));
+          const em = document.createElement('em');
+          em.textContent = accentPhrase;
+          headlineDisplay.appendChild(em);
+        } else {
+          headlineDisplay.appendChild(document.createTextNode(rawHeadline + (accentPhrase ? ' ' : '')));
+          if (accentPhrase) {
+            const em = document.createElement('em');
+            em.textContent = accentPhrase;
+            headlineDisplay.appendChild(em);
+          }
+        }
+
+        leadBioDisplay.textContent = leadBioInput.value.trim();
+        showStatus('Live preview updated with your copy and blue palette.');
+      }
+
+      applyBtn.addEventListener('click', applyChanges);
+
+      resetBtn.addEventListener('click', () => {
+        headlineInput.value = DEFAULTS.headline;
+        accentInput.value = DEFAULTS.accent;
+        leadBioInput.value = DEFAULTS.leadBio;
+        navyHexInput.value = DEFAULTS.navy;
+        navyPicker.value = DEFAULTS.navy;
+        blueHexInput.value = DEFAULTS.blue;
+        bluePicker.value = DEFAULTS.blue;
+        applyChanges();
+        showStatus('Reset to default resume blue palette and copy.');
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        try {
+          applyChanges();
+          const clone = document.documentElement.cloneNode(true);
+          // Close drawer in exported standalone file
+          const clonedDrawer = clone.querySelector('#liveEditorDrawer');
+          if (clonedDrawer) clonedDrawer.classList.remove('open');
+          const clonedFab = clone.querySelector('#openEditorBtn');
+          if (clonedFab) clonedFab.setAttribute('aria-expanded', 'false');
+
+          const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'index.html';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showStatus('Downloaded updated index.html ready for your GitHub repository.');
+        } catch (err) {
+          showStatus('Could not generate file download in this browser context.');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
